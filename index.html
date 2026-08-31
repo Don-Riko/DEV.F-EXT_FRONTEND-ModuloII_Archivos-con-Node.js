@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📝 Gestor de Notas — Manejo de Archivos con Node.js</title>
+    <style>
+      :root {
+        --primario: #0d9488;
+        --primario-osc: #0f766e;
+        --rojo: #dc2626;
+        --tarjeta: #ffffff;
+        --texto: #0f172a;
+        --gris: #64748b;
+        --borde: #e2e8f0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        background: linear-gradient(135deg, #ccfbf1, #f1f5f9);
+        color: var(--texto);
+        min-height: 100vh;
+        padding: 24px 16px;
+      }
+      .container {
+        max-width: 680px;
+        margin: 0 auto;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      header h1 {
+        margin: 0 0 6px;
+        font-size: 1.9rem;
+      }
+      header p {
+        margin: 0;
+        color: var(--gris);
+      }
+      .aviso {
+        background: #fef9c3;
+        border: 1px solid #fde047;
+        color: #854d0e;
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-size: 0.9rem;
+        margin-bottom: 22px;
+      }
+      .aviso code {
+        background: #fef08a;
+        padding: 1px 5px;
+        border-radius: 4px;
+      }
+      .card {
+        background: var(--tarjeta);
+        border-radius: 16px;
+        padding: 22px 24px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+        margin-bottom: 22px;
+      }
+      .card h2 {
+        margin-top: 0;
+        font-size: 1.1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .badge {
+        background: var(--primario);
+        color: #fff;
+        font-size: 0.8rem;
+        padding: 3px 10px;
+        border-radius: 999px;
+      }
+      label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--gris);
+        display: block;
+        margin-bottom: 6px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-size: 1rem;
+        margin-bottom: 12px;
+        font-family: inherit;
+      }
+      textarea {
+        min-height: 70px;
+        resize: vertical;
+      }
+      button {
+        background: var(--primario);
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 11px 18px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      button:hover {
+        background: var(--primario-osc);
+      }
+      .msg {
+        margin-top: 10px;
+        font-size: 0.9rem;
+        min-height: 1.2em;
+      }
+      .msg.ok {
+        color: var(--primario-osc);
+      }
+      .msg.error {
+        color: var(--rojo);
+      }
+      ul {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      li.nota {
+        border: 1px solid var(--borde);
+        border-left: 4px solid var(--primario);
+        border-radius: 10px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      li.nota .cabecera {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+      }
+      li.nota .titulo {
+        font-weight: 700;
+      }
+      li.nota .contenido {
+        color: #334155;
+        margin-top: 4px;
+        white-space: pre-wrap;
+      }
+      li.nota .fecha {
+        color: var(--gris);
+        font-size: 0.75rem;
+        margin-top: 6px;
+      }
+      .btn-eliminar {
+        background: transparent;
+        color: var(--rojo);
+        border: 1px solid var(--rojo);
+        padding: 5px 10px;
+        font-size: 0.8rem;
+      }
+      .btn-eliminar:hover {
+        background: var(--rojo);
+        color: #fff;
+      }
+      .vacio {
+        color: var(--gris);
+        text-align: center;
+        padding: 16px;
+      }
+      .acciones-globales {
+        text-align: right;
+        margin-top: 8px;
+      }
+      .btn-vaciar {
+        background: #e2e8f0;
+        color: var(--texto);
+        font-size: 0.85rem;
+        padding: 8px 14px;
+      }
+      .btn-vaciar:hover {
+        background: #cbd5e1;
+      }
+      footer {
+        text-align: center;
+        color: var(--gris);
+        font-size: 0.85rem;
+        margin-top: 20px;
+      }
+      footer a {
+        color: var(--primario-osc);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>📝 Gestor de Notas Personales</h1>
+        <p>Manejo de archivos con Node.js (módulo <code>fs</code>) — DEV.F Módulo II</p>
+      </header>
+
+      <div class="aviso">
+        ⚠️ <strong>Demo web (simulación).</strong> La solución oficial de este proyecto corre en
+        <strong>Node.js</strong> y guarda las notas en <code>notas.json</code> con el módulo
+        <code>fs</code> (ejecuta <code>node cli.js</code>). Como GitHub Pages no tiene sistema de
+        archivos, esta página simula el mismo flujo guardando las notas en el
+        <code>localStorage</code> del navegador.
+      </div>
+
+      <section class="card">
+        <h2>Nueva nota</h2>
+        <form id="form-nota">
+          <label for="titulo">Título</label>
+          <input type="text" id="titulo" placeholder="Ej. Compras" required />
+          <label for="contenido">Contenido</label>
+          <textarea id="contenido" placeholder="Ej. Comprar leche y pan."></textarea>
+          <button type="submit">Guardar nota</button>
+        </form>
+        <div class="msg" id="msg"></div>
+      </section>
+
+      <section class="card">
+        <h2>
+          Mis notas <span class="badge" id="contador">0</span>
+        </h2>
+        <ul id="lista"></ul>
+        <div class="acciones-globales">
+          <button type="button" class="btn-vaciar" id="btn-vaciar">Vaciar todas</button>
+        </div>
+      </section>
+
+      <footer>
+        Código fuente en
+        <a
+          href="https://github.com/Don-Riko/DEV.F-EXT_FRONTEND-ModuloII_Archivos-con-Node.js"
+          target="_blank"
+          rel="noopener"
+          >GitHub</a
+        >. Datos base del gist del sensei.
+      </footer>
+    </div>
+
+    <script type="module" src="./web/notasWeb.js"></script>
+  </body>
+</html>
