@@ -1,0 +1,23 @@
+{
+  "name": "gestor-de-notas",
+  "version": "1.0.0",
+  "description": "Gestor de notas personales que lee, escribe y elimina notas en un archivo JSON usando el módulo fs de Node.js. Proyecto de práctica de manejo de archivos (ES6+).",
+  "type": "module",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "cli": "node cli.js"
+  },
+  "keywords": [
+    "nodejs",
+    "fs",
+    "archivos",
+    "json",
+    "notas",
+    "javascript",
+    "es6",
+    "devf"
+  ],
+  "author": "Don-Riko",
+  "license": "MIT"
+}

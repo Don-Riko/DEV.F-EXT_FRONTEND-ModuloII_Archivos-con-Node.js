@@ -1,0 +1,18 @@
+# Dependencias
+node_modules/
+
+# Archivo de notas generado en tiempo de ejecución (datos locales)
+notas.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
